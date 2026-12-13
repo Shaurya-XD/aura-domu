@@ -105,6 +105,27 @@ From [F1 Sensor](https://github.com/Nicxe/f1_sensor): race countdown, the weeken
 
 ![Formula 1](docs/screenshots/f1.webp)
 
+### Public transport
+
+Under **Settings → Home → Public transport**, add a connection, give it a name, and choose its Home Assistant entities. Map one or more upcoming departure sensors and any optional readings for delay, leave-at time, travel time, or changes. Pick an `on`/`off` entity for disruptions. Only `on` raises a warning, and **Disruption notices** controls whether it also appears on Home.
+
+The tab appears once you map a reading. You can switch it off and keep the connections. Aura reads your existing entities, including their units. Positive delays are highlighted and zero delays are hidden.
+
+You can also define dashboard defaults in the card YAML. `departure` accepts an entity ID or a list of IDs. Timestamp readings are sorted when all the displayed departures have timestamps. Use `public_transport_enabled: false` to disable the tab by default. Saved connection edits override the YAML list for your account.
+
+```yaml
+public_transport:
+  - name: Riverside → Central Station
+    departure: [sensor.next_departure, sensor.later_departure]
+    delay: sensor.delay
+    leave_at: sensor.leave_at
+    travel_time: sensor.travel_time
+    changes: sensor.changes
+    disruption: binary_sensor.service_disruption
+```
+
+[Try the mock transport connections in the demo](https://krystianokris.github.io/aura-domu/demo/?lang=en&transport#transport).
+
 ### Football
 Data from **[Team Tracker](https://github.com/vasqued2/ha-teamtracker)** (ESPN), **[Soccer Live](https://github.com/rononline/soccerlive)** (ESPN / API-Football) or **[Football Hub](https://github.com/Adya84/ha-football-hub)** (FotMob / API-Football), all free in Marketplace (formerly HACS): the next match with a countdown and a stadium drawing, the **live score** with the minute, the last result and **form** (W/D/L), plus the **league table** around your favourite team and upcoming **fixtures** (automatically from Soccer Live, Football Hub, or any entity set in `football`). Teams get Aura shields with initials and colours; logos from the integration are optional.
 

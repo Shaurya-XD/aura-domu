@@ -104,6 +104,14 @@ Z integracji [F1 Sensor](https://github.com/Nicxe/f1_sensor): odliczanie do wyś
 
 ![Formuła 1](docs/screenshots/f1.webp)
 
+### Transport publiczny
+
+W **Ustawienia → Dom → Transport publiczny** dodaj połączenie, nazwij je i wybierz encje Home Assistanta. Wskaż jeden lub kilka czujników z najbliższymi odjazdami. Możesz też dodać opóźnienie, czas wyjścia, czas podróży i liczbę przesiadek. Czujnik zakłóceń powinien podawać `on` lub `off`. Ostrzeżenie pojawia się przy `on`. Opcja **Powiadomienia o zakłóceniach** pokazuje je też na Domu.
+
+Zakładka pojawi się po przypisaniu odczytu. Możesz ją wyłączyć z zachowaniem połączeń. Aura wyświetla jednostki z encji, wyróżnia dodatnie opóźnienie i pomija zerowe.
+
+Ustawienia domyślne możesz też zapisać w YAML karty pod kluczem `public_transport`. Pole `departure` przyjmuje identyfikator encji albo listę w kolejności wyświetlania. Zmiany zapisane na koncie zastępują listę z YAML. [Przykład YAML](README.md#public-transport) · [Demo z przykładowymi danymi](https://krystianokris.github.io/aura-domu/demo/?lang=pl&transport#transport).
+
 ### Piłka nożna
 Dane z **[Team Tracker](https://github.com/vasqued2/ha-teamtracker)** (ESPN), **[Soccer Live](https://github.com/rononline/soccerlive)** (ESPN / API-Football) albo **[Football Hub](https://github.com/Adya84/ha-football-hub)** (FotMob / API-Football) — wszystkie dostępne za darmo w Marketplace (dawniej HACS): najbliższy mecz z odliczaniem i rysunkiem stadionu, **wynik na żywo** z minutą, ostatni wynik i **forma** (W/R/P) oraz **tabela ligi** wokół ulubionej drużyny i **terminarz** (automatycznie z Soccer Live, Football Hub albo z encji wpisanych w `football`). Drużyny mają tarcze Aury z inicjałami i kolorami; logo z integracji jest opcją.
 

@@ -268,6 +268,11 @@ put('sensor.f1_weather', '27', {circuit_locality: 'Yas Island', race_temperature
 
 const config = {
   type: 'custom:aura-domu', demo: true, language: q.get('lang') || 'auto', nav: q.get('nav') || 'top', title: 'Aura domu', weather_entity: 'weather.home', climate_entity: 'climate.salon', power_entity: 'sensor.dom_moc',
+  ...(q.has('transport') ? {public_transport: [
+    {name: L('Osiedle → Dworzec Centralny', 'Riverside → Central Station'), departure: ['sensor.demo_departure', 'sensor.demo_later_departure'],
+      delay: 'sensor.demo_delay', leave_at: 'sensor.demo_leave_at', travel_time: 'sensor.demo_travel_time', changes: 'sensor.demo_changes', disruption: 'binary_sensor.demo_disruption'},
+    {name: L('Dworzec Centralny → Lotnisko', 'Central Station → Airport'), departure: 'sensor.demo_airport_departure'},
+  ]} : {}),
   scenes: [{entity: 'scene.wieczor', name: L('Wieczór', 'Evening')}, {entity: 'scene.film', name: L('Film', 'Movie')}, {entity: 'scene.dobranoc', name: L('Dobranoc', 'Good night')}, {entity: 'scene.wyjscie', name: L('Wyjście', 'Away', 'Poza domem')}],
   rooms: [
     {id: 'salon', floor: L('Parter', 'Ground floor'), name: L('Salon', 'Living room'), subtitle: L('Ciepłe światło. Dobry odpoczynek.', 'Warm light. Good rest.'), temperature: 'sensor.salon_temperatura', humidity: 'sensor.salon_wilgotnosc',
@@ -322,6 +327,17 @@ const notice = {
   message: lang === 'en' ? 'We found a Zigbee **window sensor**. [Set it up](/config/integrations).'
     : `${L('Wykryto czujnik okna Zigbee.', 'Zigbee window sensor detected.')} [${L('Skonfiguruj', 'Set it up')}](/config/integrations).`,
 };
+if (q.has('transport')) {
+  const timestamp = (id, minutes, name) => sens(id, iso(now + minutes * 60e3), undefined, 'timestamp', name);
+  timestamp('sensor.demo_departure', 22, L('Odjazd na dworzec', 'Departure to Central Station'));
+  timestamp('sensor.demo_later_departure', 36, L('Kolejny odjazd na dworzec', 'Later departure to Central Station'));
+  timestamp('sensor.demo_leave_at', 15, L('Wyjdź o', 'Leave at'));
+  timestamp('sensor.demo_airport_departure', 45, L('Odjazd na lotnisko', 'Departure to the airport'));
+  sens('sensor.demo_delay', 14, 'min', 'duration', L('Opóźnienie', 'Delay'));
+  sens('sensor.demo_travel_time', 31, 'min', 'duration', L('Czas podróży', 'Travel time'));
+  sens('sensor.demo_changes', 1, undefined, undefined, L('Przesiadki', 'Changes'));
+  bin('binary_sensor.demo_disruption', true, 'problem', L('Zakłócenie w podróży', 'Service disruption'));
+}
 return {S, config, hourly, daily, cal, notice, garden: L('Ogród i taras', 'Garden and patio')};
 }
 
